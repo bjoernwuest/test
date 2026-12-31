@@ -1,0 +1,29 @@
+# sw:AaLLlp4EcImAvOkXxrbd1Q file
+[tools]
+node = "26"
+
+[tasks.setup]
+description = "Install the development libraries"
+run = "npm ci"
+
+[tasks.lint]
+description = "Check all code with Biome"
+run = "node_modules/.bin/biome ci"
+
+[tasks.unit]
+description = "Run the tests of the server's decisions"
+run = '''
+mkdir -p "${RESULTS:-results}"
+node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination="${RESULTS:-results}/unit.xml" "tests/unit/**/*.test.js"
+'''
+
+[tasks.playbook]
+description = "Run the tests of the requirements in the browser"
+run = '''
+mkdir -p "${RESULTS:-results}"
+node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination="${RESULTS:-results}/playbook.xml" "tests/playbook/**/*.test.js"
+'''
+
+[tasks.start]
+description = "Start the app on $PORT, or on port 3000"
+run = "node src/server.js"

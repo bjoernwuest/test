@@ -1,0 +1,37 @@
+/* sw:AaLLy5UddbyXI58SY0F8Gg file */
+/* sw:AaLLy5UddbyXI58T_jLWAg */
+html {
+	color-scheme: light dark;
+	font-family: system-ui, sans-serif;
+	/* Quick tapping must not zoom the page. */
+	touch-action: manipulation;
+}
+
+/* sw:AaLLy5UddbyXI58UAPlIsw */
+body {
+	box-sizing: border-box;
+	min-height: 100dvh;
+	margin: 0;
+	padding: 1rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2rem;
+}
+
+/* sw:AaLLy5UddbyXI58VdTtt6A */
+output {
+	font-size: clamp(3rem, 20vw, 8rem);
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+}
+
+/* sw:AaLLy5UddbyXI58Wv6JY2Q */
+button {
+	padding: 1rem 2rem;
+	font: inherit;
+	font-size: 1.5rem;
+	user-select: none;
+	-webkit-user-select: none;
+}
